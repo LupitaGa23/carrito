@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>BEAUTÈ · Tienda</title>
+  <!-- Tailwind CDN para estilos rápidos -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white">
+  <!-- HEADER -->
+  <header class="border-b border-gray-200 sticky top-0 bg-white z-40">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <h1 class="text-3xl font-light tracking-widest text-gray-900">BEAUTÈ</h1>
+
+        <!-- Categorías desktop -->
+        <nav id="navCategoriasDesktop" class="hidden lg:flex items-center space-x-8 flex-1 justify-center"></nav>
+
+        <div class="flex items-center space-x-6">
+          <button id="btnBuscar" class="text-gray-700 hover:text-gray-900" title="Buscar">
+            <!-- icono básico -->
+            <span class="inline-block w-5 h-5">🔎</span>
+          </button>
+
+          <div id="bloqueUsuario"></div>
+
+          <button id="btnCarrito" class="relative text-gray-700 hover:text-gray-900" title="Carrito">
+            <span class="inline-block w-5 h-5">🛒</span>
+            <span id="badgeCarrito" class="hidden absolute -top-2 -right-2 bg-gray-900 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Búsqueda -->
+      <div id="cajaBusqueda" class="hidden pb-4 pt-2">
+        <div class="relative max-w-2xl mx-auto">
+          <input id="inputBusqueda" type="text" placeholder="Buscar productos..."
+                 class="w-full pl-4 pr-4 py-3 bg-gray-50 border-none focus:outline-none focus:bg-gray-100 transition text-sm"/>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORÍAS móvil -->
+  <div class="bg-gray-50 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-3 overflow-x-auto">
+      <div id="navCategoriasMobile" class="flex lg:hidden space-x-4"></div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <h2 id="tituloCategoria" class="text-2xl font-light tracking-wide mb-2">Todos</h2>
+    <p id="contadorProductos" class="text-sm text-gray-500 mb-8">0 productos</p>
+
+    <div id="gridProductos"
+         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    </div>
+  </main>
+
+  <!-- DRAWER CARRITO -->
+  <div id="drawerCarrito" class="hidden fixed inset-0 bg-black bg-opacity-40 z-50 justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col">
+      <div class="border-b border-gray-200 p-6 flex justify-between items-center">
+        <h2 class="text-xl font-light tracking-wide">CARRITO</h2>
+        <button id="btnCerrarCarrito" class="text-gray-600 hover:text-gray-900" title="Cerrar">✕</button>
+      </div>
+      <div id="listaCarrito" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+      <div class="border-t border-gray-200 p-6 space-y-4">
+        <div class="flex justify-between text-lg">
+          <span class="font-light">Subtotal</span>
+          <span id="subtotal" class="font-medium">$0.00 MXN</span>
+        </div>
+        <button id="btnComprar"
+                class="w-full py-4 bg-gray-900 text-white text-sm uppercase tracking-wider hover:bg-gray-800 transition">
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN/REGISTRO -->
+  <div id="modalLogin" class="hidden fixed inset-0 bg-black bg-opacity-40 z-50 items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md p-8">
+      <div class="flex justify-between items-center mb-8">
+        <h2 id="tituloModal" class="text-2xl font-light tracking-wide">INICIAR SESIÓN</h2>
+        <button id="btnCerrarLogin" class="text-gray-600 hover:text-gray-900">✕</button>
+      </div>
+
+      <div id="grupoNombre" class="hidden mb-6">
+        <label class="block text-xs uppercase tracking-wide text-gray-600 mb-2">Nombre completo</label>
+        <input id="inputNombre" type="text"
+               class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:border-gray-900 transition"
+               placeholder="Tu nombre"/>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-xs uppercase tracking-wide text-gray-600 mb-2">Email</label>
+        <input id="inputEmail" type="email"
+               class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:border-gray-900 transition"
+               placeholder="tu@email.com"/>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-xs uppercase tracking-wide text-gray-600 mb-2">Contraseña</label>
+        <input id="inputPass" type="password"
+               class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:border-gray-900 transition"
+               placeholder="••••••••"/>
+      </div>
+
+      <button id="btnAccionLogin"
+              class="w-full py-4 bg-gray-900 text-white text-sm uppercase tracking-wider hover:bg-gray-800 transition">
+        Iniciar Sesión
+      </button>
+
+      <div class="text-center pt-4 border-t border-gray-200">
+        <button id="btnToggleRegistro" class="text-sm text-gray-600 hover:text-gray-900">
+          ¿No tienes cuenta? Regístrate
+        </button>
+      </div>
+
+      
+    </div>
+  </div>
+
+  <!-- Tu JS compilado de TypeScript -->
+  <script src="app.js"></script>
+</body>
+</html>
